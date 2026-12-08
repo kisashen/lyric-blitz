@@ -491,6 +491,44 @@ input:focus { border-color: var(--primary-color); }
     line-height: 1;
 }
 
+/* HORIZONTAL ERA BARS (> 20 QUESTIONS, <= 3 ALBUMS) */
+.era-spectrum-horizontal {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 auto 18px;
+    max-width: 300px;
+    width: 100%;
+    padding: 0 4px;
+}
+
+.era-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: default;
+}
+
+.era-bar-row .era-bar-emoji {
+    font-size: 0.92rem;
+    flex-shrink: 0;
+}
+
+.era-bar-track-h {
+    flex: 1;
+    height: 12px;
+    border-radius: 999px;
+    background: rgba(109, 95, 124, 0.1);
+    overflow: hidden;
+}
+
+.era-bar-fill-h {
+    height: 100%;
+    border-radius: 999px;
+    background-color: var(--dot-color);
+    transition: width 0.3s ease;
+}
+
 .result-badges {
     display: flex;
     flex-wrap: wrap;

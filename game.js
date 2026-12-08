@@ -833,7 +833,7 @@ function showResults() {
 
     const eraAnalysis = analyzeRoundEras(gameQuestions);
 
-    // Adaptive visual: 1-dot-per-song (<= 20) -> 12-Era Spectrum bars (> 20)
+    // Adaptive visual: 1-dot-per-song (<= 20) -> horizontal bars (> 20 & <= 3 eras) -> vertical spectrum (> 20 & >= 4 eras)
     const dotsEl = document.getElementById("era-dots");
     if (dotsEl) {
         if (totalQuestions <= 20) {
@@ -844,6 +844,22 @@ function showResults() {
                 const icon = q.correct ? "\u2713" : "\u2715";
                 const tip = escapeHtml(`${icon} ${q.title} · ${q.album}`);
                 return `<span class="era-dot ${statusClass}" style="--dot-color: ${color};" title="${tip}"></span>`;
+            }).join('');
+        } else if (eraAnalysis.chronologicalList.length <= 3) {
+            dotsEl.className = "era-spectrum-horizontal";
+            dotsEl.innerHTML = eraAnalysis.chronologicalList.map(era => {
+                const color = ALBUM_COLORS[era.album] || "#6d5f7c";
+                const emoji = ALBUM_EMOJIS[era.album] || "&#x1F3B5;";
+                const pct = Math.round((era.correct / era.total) * 100);
+                const tip = escapeHtml(`${era.album} · ${era.correct}/${era.total} (${pct}%)`);
+                return `
+                    <div class="era-bar-row" title="${tip}">
+                        <span class="era-bar-emoji">${emoji}</span>
+                        <div class="era-bar-track-h">
+                            <div class="era-bar-fill-h" style="--dot-color: ${color}; width: ${pct}%;"></div>
+                        </div>
+                    </div>
+                `;
             }).join('');
         } else {
             dotsEl.className = "era-spectrum";
